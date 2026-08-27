@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "KHO",
+      "hasCanvas": false,
+      "bodyTextLen": 1565,
+      "bodyTextHash": "0add35e389317b06c788972c816e0fc1b5564a2f7c593e6275aa57930c8f916e",
+      "bodyTextPrefix": "KHO Ký tự APK KHO Kýtựkhôngbiếnmất. Chúngđượccất. Kéo—chữhiệnra.",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "KHO",
+      "hasCanvas": false,
+      "bodyTextLen": 1565,
+      "bodyTextHash": "0add35e389317b06c788972c816e0fc1b5564a2f7c593e6275aa57930c8f916e",
+      "bodyTextPrefix": "KHO Ký tự APK KHO Kýtựkhôngbiếnmất. Chúngđượccất. Kéo—chữhiệnra.",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

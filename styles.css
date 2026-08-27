@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #08080a;
+  --color-foreground: #f4f1ea;
+  --color-card: #111114;
+  --color-card-2: #17171b;
+  --color-muted: #8b8d93;
+  --color-subtle: #5c5e66;
+  --color-primary: #f4f1ea;
+  --color-primary-foreground: #08080a;
+  --color-border: rgb(244 241 234 / 0.1);
+  --color-ring: rgb(244 241 234 / 0.35);
+  --color-safe: #8fad9a;
+  --color-warn: #cbb48a;
+  --color-danger: #c98b86;
+
+  --font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-soft: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  body {
+    min-height: 100dvh;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgb(244 241 234 / 0.18);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Hairline surface instead of a hard border */
+.surface {
+  background: var(--color-card);
+  box-shadow: 0 0 0 1px rgb(244 241 234 / 0.08);
+}
+
+.surface-hover {
+  transition: box-shadow 180ms var(--ease-out-smooth), transform 180ms var(--ease-out-smooth);
+}
+.surface-hover:hover {
+  box-shadow: 0 0 0 1px rgb(244 241 234 / 0.14);
+}
+
+/* Scroll-driven word reveal */
+.view-line {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(8px);
+  animation: line-in linear both;
+  animation-timeline: view();
+  animation-range: entry 8% entry 55%;
+}
+
+@keyframes line-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.stagger-in > * {
+  opacity: 0;
+  transform: translateY(12px);
+  filter: blur(6px);
+  animation: fade-up 700ms var(--ease-out-smooth) forwards;
+}
+.stagger-in > *:nth-child(1) { animation-delay: 40ms; }
+.stagger-in > *:nth-child(2) { animation-delay: 120ms; }
+.stagger-in > *:nth-child(3) { animation-delay: 200ms; }
+.stagger-in > *:nth-child(4) { animation-delay: 280ms; }
+.stagger-in > *:nth-child(5) { animation-delay: 360ms; }
+.stagger-in > *:nth-child(6) { animation-delay: 440ms; }
+
+@keyframes fade-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.word {
+  display: inline-block;
+  will-change: opacity, filter, transform;
+  transition:
+    opacity 420ms var(--ease-out-smooth),
+    filter 420ms var(--ease-out-smooth),
+    transform 420ms var(--ease-out-smooth);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.9'/></svg>");
+}
+
+.scan-ring {
+  background: conic-gradient(from var(--scan-angle, 0deg), transparent 0deg, rgb(244 241 234 / 0.7) 48deg, transparent 90deg);
+  animation: spin-scan 1.4s linear infinite;
+}
+
+@keyframes spin-scan {
+  to { --scan-angle: 360deg; transform: rotate(360deg); }
+}
+
+@property --scan-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.fade-mask {
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-line,
+  .stagger-in > *,
+  .marquee-track,
+  .scan-ring,
+  .word {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
